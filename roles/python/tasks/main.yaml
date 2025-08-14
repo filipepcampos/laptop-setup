@@ -10,3 +10,18 @@
   ansible.builtin.apt:
     pkg: python-is-python3
     state: latest
+
+- name: Download uv
+  ansible.builtin.get_url:
+    url: https://astral.sh/uv/install.sh 
+    dest: "{{ home_dir }}/uv_install.sh"
+    mode: '0755'
+
+- name: Install uv 
+  ansible.builtin.script:
+    cmd: "{{ home_dir }}/uv_install.sh"
+
+- name: Cleanup uv installation script
+  ansible.builtin.file:
+    path: "{{ home_dir }}/uv_install.sh"
+    state: absent
