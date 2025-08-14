@@ -7,6 +7,8 @@
 - name: Install essential tools
   ansible.builtin.apt:
     pkg:
+      - xdg-desktop-portal-wlr # Fix screen sharing
+      - xdg-desktop-portal
       - flameshot # screenshot tool
       - swaylock # lockscreen
       - zathura # pdf viewer
