@@ -1,0 +1,19 @@
+---
+- name: Setup a new laptop
+  hosts: localhost 
+  vars:
+    home_dir: "{{ lookup('env', 'HOME') }}"
+    linux_user: "{{ lookup('env', 'USER') }}"
+    config_dir: "{{ lookup('env', 'HOME') }}/.config"
+  roles:
+    - { role: common, become: yes }
+    - { role: containers, become: yes }
+    #- { role: editor, become: yes }
+    - { role: media, become: yes }
+    - { role: productivity, become: yes }
+    - { role: terminal, become: yes }
+    - { role: python, become: yes }
+    - { role: windowmanager, become: yes }
+  tasks:
+    - debug: msg="You are the user {{ lookup('env','USER') }}"
+

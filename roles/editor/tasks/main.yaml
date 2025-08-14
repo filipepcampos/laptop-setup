@@ -1,0 +1,13 @@
+# TODO:
+
+ripgrep required
+- name: Install nvim
+
+- name: Install ripgrep
+
+- name: Clone nvchad
+  ansible.builtin.git:
+    repo: 'https://github.com/NvChad/starter'
+    dest: ~/.config/nvim
+
+- name: Remove NVChad .git from nvim folder

@@ -1,0 +1,21 @@
+- name: Install FFmpeg
+  tags:
+    - video-editing
+  ansible.builtin.apt:
+    pkg: ffmpeg
+    state: latest
+
+- name: Install Spotify
+  tags:
+    - music
+    - podcast
+  community.general.snap:
+    name: spotify
+    state: present
+
+- name: Install VLC
+  tags:
+    - video-player
+  community.general.snap:
+    name: vlc
+    state: present

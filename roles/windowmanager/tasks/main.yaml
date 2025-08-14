@@ -1,0 +1,27 @@
+- name: Install Sway
+  ansible.builtin.apt:
+    pkg: sway
+    state: latest
+    update_cache: true
+
+- name: Install essential tools
+  ansible.builtin.apt:
+    pkg:
+      - flameshot # screenshot tool
+      - swaylock # lockscreen
+      - zathura # pdf viewer
+      - swayidle
+      - dunst # notification handler
+      - waybar # polybar replacement
+      - wofi # menu
+
+- name: Ensure .config directory exists
+  file:
+    path: "{{ config_dir }}"
+
+- name: Clone config files
+  ansible.builtin.git:
+    repo: 'https://github.com/filipepcampos/wayland-dotfiles.git'
+    dest: "{{ config_dir }}"
+    depth: 1
+

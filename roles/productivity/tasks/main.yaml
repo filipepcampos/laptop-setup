@@ -1,0 +1,17 @@
+- name: Install Firefox 
+  ansible.builtin.apt:
+    pkg: firefox
+    state: latest
+    update_cache: true
+
+- name: Install Obsidian
+  ansible.builtin.apt:
+    pkg: obsidian
+    state: latest
+    update_cache: true
+
+- name: Install Keepass
+  ansible.builtin.apt:
+    pkg: keepassxc
+    state: latest
+    update_cache: true

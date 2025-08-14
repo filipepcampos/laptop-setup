@@ -1,0 +1,33 @@
+- name: Install zsh
+  ansible.builtin.apt:
+    pkg: zsh 
+    state: latest
+    update_cache: true
+
+- name: Set user shell to zsh
+  ansible.builtin.user:
+    name: "{{ linux_user }}"
+    shell: /bin/zsh
+  become: true
+
+- name: Download ohmyzsh
+  ansible.builtin.get_url:
+    url: https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh
+    dest: "{{ home_dir }}/install.sh"
+    mode: '0755'
+
+- name: Install ohmyzsh
+  ansible.builtin.script:
+    cmd: "{{ home_dir }}/install.sh"
+
+- name: Install tmux
+  ansible.builtin.apt:
+    pkg: tmux 
+    state: latest
+    update_cache: true
+
+- name: Clone the tpm repository
+  git:
+    repo: "https://github.com/tmux-plugins/tpm.git"
+    dest: "{{ home_dir }}/.tmux/plugins/tpm"
+

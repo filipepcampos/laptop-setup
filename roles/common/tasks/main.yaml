@@ -1,0 +1,77 @@
+- name: Print out the hostname of target
+  command: hostname
+
+- name: Install a few common packages to their latest version
+  ansible.builtin.apt:
+    name: "{{ packages }}"
+    state: latest
+  vars:
+    packages:
+    - apt-transport-https
+    - ca-certificates
+    - cmake
+    - gnupg
+    - htop
+    - libfontconfig1-dev
+    - libfreetype6-dev
+    - libxcb-xfixes0-dev
+    - libxkbcommon-dev
+    - lsb-release
+    - pkg-config
+    - python3
+    - tldr
+    - trash-cli
+    - sqlite3
+
+- name: Install curl (HTTP client)
+  tags:
+    - cli
+    - development
+    - http
+  ansible.builtin.apt:
+    pkg: curl
+    state: latest
+
+- name: Install GitHub CLI
+  tags:
+    - cli
+    - development
+  ansible.builtin.apt:
+    pkg: gh
+    state: latest
+
+- name: Install jq (JSON processor)
+  tags:
+    - cli
+    - development
+    - json
+  ansible.builtin.apt:
+    pkg: jq
+    state: latest
+
+- name: Install neofetch
+  ansible.builtin.apt:
+    pkg: neofetch
+    state: latest
+
+- name: Install Zeal (offline docs for APIs, libraries, languages, etc)
+  tags:
+    - development
+    - docs
+  ansible.builtin.apt:
+    pkg: zeal
+    state: latest
+
+- name: Update apt cache, upgrade packages, remove dependencies no longer required
+  tags:
+    - package-manager
+  ansible.builtin.apt:
+    autoremove: true
+    update_cache: true
+    upgrade: true
+
+- name: Remove useless packages from the cache
+  tags:
+    - package-manager
+  ansible.builtin.apt:
+    autoclean: true
